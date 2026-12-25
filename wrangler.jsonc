@@ -1,0 +1,24 @@
+// 4shfoundation.org on Cloudflare Workers, static assets only (no Worker code), so every request is free.
+// Published by ./deploy.sh, never by `wrangler deploy` directly: deploy.sh builds ./build from committed files only.
+{
+  "name": "foundation-site",
+  // Pinned so a deploy can't land in another Cloudflare account (the ID is not a secret).
+  "account_id": "368f62ea679d159ad646e46f3024980c",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./build",
+    // "none" keeps /privacy.html and /app/privacy.html answering 200, as on GitHub Pages; the default would
+    // 307 them to /privacy. Under "none" the home page needs the one rule in _redirects (/ -> /index.html).
+    "html_handling": "none",
+    "not_found_handling": "404-page"
+  },
+  // Only the real domain: no *.workers.dev address and no preview addresses (workers_dev alone leaves previews on).
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "4shfoundation.org", "custom_domain": true },
+    // www needs its own hostname (custom domains match exactly); the dashboard redirect rule sends it to the apex
+    // before it reaches the Worker. Without the rule, www still serves the site.
+    { "pattern": "www.4shfoundation.org", "custom_domain": true }
+  ]
+}
