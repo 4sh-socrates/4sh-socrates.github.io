@@ -67,15 +67,6 @@ backToTop?.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// ── Click-to-WhatsApp CTA click tracking ──
-document.querySelectorAll('.btn-whatsapp').forEach(btn => {
-    btn.addEventListener('click', () => {
-        if (typeof gtag === 'function') {
-            gtag('event', 'whatsapp_click', { event_category: 'contact', event_label: btn.dataset.category || 'join_us' });
-        }
-    });
-});
-
 // ── Infographic carousel ──
 const carouselTrack = document.getElementById('infographicCarousel');
 const carouselPrev  = document.getElementById('carouselPrev');
