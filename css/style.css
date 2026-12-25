@@ -350,6 +350,15 @@ a   { text-decoration: none; color: inherit; }
 .section-dark .section-label-light { color: var(--crimson); }
 .section-dark .section-text h2 { color: #fff; }
 .section-dark .section-text p  { color: rgba(255,255,255,0.82); }
+.section-text p.slab-footnote {
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.55);
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 0.75rem;
+    margin-top: 1.5rem;
+}
+.slab-footnote cite { font-style: italic; }
 
 /* ═══════════════════════════════════════════
    SECTION TEXT
@@ -445,11 +454,35 @@ a   { text-decoration: none; color: inherit; }
     text-shadow: 0 2px 20px rgba(0,0,0,0.3);
 }
 
+.hero-badge {
+    display: inline-block;
+    background: var(--crimson);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
 .hero-sub {
     font-size: clamp(1rem, 2vw, 1.2rem);
     color: rgba(255,255,255,0.85);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+}
+
+.hero-values {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    color: #fff;
     margin-bottom: 2.5rem;
     line-height: 1.6;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.35);
 }
 
 /* ═══════════════════════════════════════════
@@ -582,45 +615,12 @@ a   { text-decoration: none; color: inherit; }
 }
 
 /* ═══════════════════════════════════════════
-   PILOT APPS — APP SEARCH CTA
+   THE APP — PLAY DOWNLOAD BUTTON
 ═══════════════════════════════════════════ */
-.app-search-cta {
+.btn-cta-app {
+    font-size: 1rem;
+    padding: 0.85rem 2.5rem;
     margin-top: 1.5rem;
-}
-.app-search-label {
-    font-size: 0.875rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.5rem;
-}
-.app-search-term {
-    font-family: var(--font-serif);
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    color: var(--crimson);
-    margin-bottom: 1rem;
-    letter-spacing: -0.01em;
-}
-.app-badges {
-    display: flex;
-    gap: 0.75rem;
-}
-.app-badge {
-    display: inline-block;
-    padding: 0.35rem 1rem;
-    border: 1.5px solid #ccc;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    transition: border-color var(--transition), color var(--transition);
-}
-.app-badge:hover {
-    border-color: var(--charcoal);
-    color: var(--charcoal);
 }
 
 /* ═══════════════════════════════════════════
@@ -916,7 +916,7 @@ a   { text-decoration: none; color: inherit; }
     .layout-image-left .section-image { order: 0; }
     .desktop-nav { display: none; }
     .hamburger   { display: flex; }
-    .btn-cta:not(.btn-cta-hero):not(.btn-cta-outline):not(.btn-cta-submit) { display: none; }
+    .btn-cta:not(.btn-cta-hero):not(.btn-cta-outline):not(.btn-cta-submit):not(.btn-cta-app) { display: none; }
     .footer-inner { grid-template-columns: 1fr 1fr; }
     .footer-brand { grid-column: 1 / -1; }
     .impact-numbers { flex-wrap: wrap; gap: 1.5rem; }
@@ -946,4 +946,5 @@ a   { text-decoration: none; color: inherit; }
 
 @media (max-width: 420px) {
     .footer-nav-links { grid-template-columns: 1fr; }
+    .hero-badge { font-size: 0.65rem; letter-spacing: 0.06em; padding: 0.45rem 0.8rem; }
 }
